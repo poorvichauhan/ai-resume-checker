@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Resume Checker</title><style>body{font-family:Arial,sans-serif;background:#eff6ff;margin:0}main{max-width:850px;margin:auto;padding:30px 20px}textarea{width:100%;height:220px;padding:14px;border-radius:12px}button{padding:12px 20px;background:#1d4ed8;color:#fff;border:0;border-radius:8px}.card{background:#fff;padding:20px;border-radius:16px;margin-top:20px}</style></head>
+<body><main><h1>AI Resume Checker</h1><p>Paste your resume text and get instant improvement tips.</p><textarea id="r" placeholder="Paste resume here..."></textarea><br><br><button onclick="check()">Check Resume</button><div class="card" id="out">Your result will appear here.</div></main>
+<script>
+function check(){let t=document.getElementById('r').value.toLowerCase(),score=0,tips=[];let words=t.split(/\s+/).filter(Boolean).length;
+if(words>150)score+=20;else tips.push('Resume thoda detail mein likho, kam se kam 150 words.');
+['experience','skills','education','project'].forEach(k=>{if(t.includes(k))score+=15;else tips.push(k+' section add karo.')});
+if(t.includes('@'))score+=10;else tips.push('Email address add karo.');
+if(/\d/.test(t))score+=10;else tips.push('Numbers mein results likho, jaise 20% growth.');
+document.getElementById('out').innerHTML='<h2>Score: '+score+'/100</h2>'+(tips.length?'<ul><li>'+tips.join('</li><li>')+'</li></ul>':'<p>Bahut badhiya resume hai!</p>')}
+</script></body></html>
